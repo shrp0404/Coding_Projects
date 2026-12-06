@@ -1,0 +1,32 @@
+{
+  "id": "flower",
+  "name": "Flower",
+  "image": {
+    "color": "hsl(122, 39%, 41%)",
+    "palette": {
+      "p": "rgba(244,114,182,0.95)",
+      "y": "rgba(251,191,36,0.98)"
+    },
+    "pixels": [
+      "................",
+      "................",
+      "......ppp.......",
+      ".....ppppp......",
+      "...ppppppppp....",
+      "..pppppyppppp...",
+      "..ppppyyypppp...",
+      "..pppyyyyyppp...",
+      "...pppyyyppp....",
+      "...ppppypppp....",
+      "...ppppppppp....",
+      "...pppp.pppp....",
+      ".....p...p......",
+      "................",
+      "................",
+      "................"
+    ]
+  },
+  "function": {
+    "description": "A fully grown Plant. Does nothing on its own."
+  }
+}

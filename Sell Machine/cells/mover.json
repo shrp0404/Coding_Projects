@@ -1,0 +1,41 @@
+{
+  "id": "mover",
+  "name": "Mover",
+  "image": {
+    "color": "hsl(219, 74%, 54%)",
+    "palette": {
+      "s": "rgba(0,0,0,0.22)",
+      "#": "#ffffff"
+    },
+    "pixels": [
+      "................",
+      "................",
+      "......#.........",
+      "......##........",
+      "......###.......",
+      "......####......",
+      "......#####.....",
+      "......######....",
+      "......######s...",
+      "......#####ss...",
+      "......####ss....",
+      "......###ss.....",
+      "......##ss......",
+      "......#ss.......",
+      ".......s........",
+      "................"
+    ]
+  },
+  "function": {
+    "description": "Moves one cell per tick in the direction it faces, pushing any chain of cells in front of it. Two Movers facing each other block each other.",
+    "directional": true,
+    "rotatable": true,
+    "blocksHeadOn": true,
+    "behaviors": [
+      {
+        "type": "move",
+        "direction": "facing"
+      }
+    ]
+  }
+}

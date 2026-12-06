@@ -1,0 +1,12 @@
+{
+  "id": "wall",
+  "name": "Wall",
+  "image": {
+    "color": "hsl(222, 18%, 7%)"
+  },
+  "function": {
+    "description": "Never moves. Blocks movement and can't burn.",
+    "pushable": false,
+    "flammable": false
+  }
+}

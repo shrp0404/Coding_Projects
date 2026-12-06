@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Sell Machine</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
 </head>
 <body>
 <div id="app">
@@ -24,117 +25,9 @@
           <div class="dir-btn" data-dir="2">&#8595;</div>
           <div class="dir-btn" data-dir="3">&#8592;</div>
         </div>
-        <div class="tool-btn active" data-tool="mover">
-          <div class="swatch" style="background:var(--mover-blue)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><polygon points="1,1 9,5 1,9" fill="#ffffff"/></svg>
-          </div>
-          Mover
-        </div>
-        <div class="tool-btn" data-tool="randmover">
-          <div class="swatch" style="background:var(--mover-blue)">
-            <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 0 L9.6 6.4 L16 8 L9.6 9.6 L8 16 L6.4 9.6 L0 8 L6.4 6.4 Z" fill="#ffffff"/></svg>
-          </div>
-          Random Mover
-        </div>
-        <div class="tool-btn" data-tool="push">
-          <div class="swatch" style="background:var(--push-yellow);border:1px solid #a3891a"></div>
-          Push
-        </div>
-        <div class="tool-btn" data-tool="wall">
-          <div class="swatch" style="background:var(--wall-black)"></div>
-          Wall
-        </div>
-        <div class="tool-btn" data-tool="rotate">
-          <div class="swatch" style="background:var(--rotate-orange)">
-            <svg width="14" height="14" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.66" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><polygon points="13.5,2.5 13.5,6.5 9.8,4.6" fill="#fff"/></svg>
-          </div>
-          Rotate
-        </div>
-        <div class="tool-btn" data-tool="rotateccw">
-          <div class="swatch" style="background:var(--ccw-teal)">
-            <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.6-3.66" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><polygon points="2.5,2.5 2.5,6.5 6.2,4.6" fill="#fff"/></svg>
-          </div>
-          Counter Rotate
-        </div>
-        <div class="tool-btn" data-tool="generator">
-          <div class="swatch" style="background:var(--generator-green)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><polygon points="1,1 9,5 1,9" fill="#ffffff"/></svg>
-          </div>
-          Duplicator
-        </div>
-        <div class="tool-btn" data-tool="trash">
-          <div class="swatch" style="background:var(--trash-purple)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><line x1="1.5" y1="1.5" x2="8.5" y2="8.5" stroke="#fff" stroke-width="2"/><line x1="8.5" y1="1.5" x2="1.5" y2="8.5" stroke="#fff" stroke-width="2"/></svg>
-          </div>
-          Trash
-        </div>
-        <div class="tool-btn" data-tool="enemy">
-          <div class="swatch" style="background:var(--enemy-red)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><circle cx="3" cy="3.5" r="1" fill="#000"/><circle cx="7" cy="3.5" r="1" fill="#000"/><path d="M3 7.3 Q5 5.6 7 7.3" stroke="#000" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          Enemy
-        </div>
-        <div class="tool-btn" data-tool="pollen">
-          <div class="swatch" style="background:var(--pollen-green)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><ellipse cx="5" cy="5" rx="2" ry="4" fill="#fff"/><line x1="5" y1="1.5" x2="5" y2="8.5" stroke="var(--pollen-green)" stroke-width="0.6"/></svg>
-          </div>
-          Pollen
-        </div>
-        <div class="tool-btn" data-tool="plague">
-          <div class="swatch" style="background:var(--plague-brown)">
-            <svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.2" fill="#fff"/><g stroke="#fff" stroke-width="1"><line x1="8" y1="1" x2="8" y2="3.2"/><line x1="8" y1="12.8" x2="8" y2="15"/><line x1="1" y1="8" x2="3.2" y2="8"/><line x1="12.8" y1="8" x2="15" y2="8"/><line x1="3.1" y1="3.1" x2="4.6" y2="4.6"/><line x1="11.4" y1="11.4" x2="12.9" y2="12.9"/><line x1="12.9" y1="3.1" x2="11.4" y2="4.6"/><line x1="4.6" y1="11.4" x2="3.1" y2="12.9"/></g></svg>
-          </div>
-          Plague
-        </div>
-        <div class="tool-btn" data-tool="plant">
-          <div class="swatch" style="background:var(--plant-green)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><line x1="5" y1="9" x2="5" y2="3" stroke="#fff" stroke-width="1.2"/><path d="M5 5 Q1.5 4.5 1.5 2.2 Q4 2.5 5 5Z" fill="#fff"/><path d="M5 5 Q8.5 4.5 8.5 2.2 Q6 2.5 5 5Z" fill="#fff"/></svg>
-          </div>
-          Plant
-        </div>
-        <div class="tool-btn" data-tool="dirt">
-          <div class="swatch" style="background:var(--dirt-brown)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><circle cx="2.5" cy="2.5" r="0.7" fill="#000"/><circle cx="6.5" cy="2" r="0.7" fill="#000"/><circle cx="4" cy="5" r="0.7" fill="#000"/><circle cx="7.5" cy="5.5" r="0.7" fill="#000"/><circle cx="2" cy="6.5" r="0.7" fill="#000"/><circle cx="5.5" cy="7.8" r="0.7" fill="#000"/></svg>
-          </div>
-          Dirt
-        </div>
-        <div class="tool-btn" data-tool="flower">
-          <div class="swatch" style="background:var(--flower-green)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><circle cx="5" cy="2.3" r="1.3" fill="#f472b6"/><circle cx="7.7" cy="4" r="1.3" fill="#f472b6"/><circle cx="6.8" cy="7" r="1.3" fill="#f472b6"/><circle cx="3.2" cy="7" r="1.3" fill="#f472b6"/><circle cx="2.3" cy="4" r="1.3" fill="#f472b6"/><circle cx="5" cy="4.6" r="1.4" fill="#fbbf24"/></svg>
-          </div>
-          Flower
-        </div>
-        <div class="tool-btn" data-tool="fire">
-          <div class="swatch" style="background:var(--fire-orange)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><path d="M5 0.5 C6.5 3 3 4 4 6 C4.3 7 5.5 7 6 6 C7 7.5 5.5 9.5 4 9.5 C1.5 9.5 1 6.5 2.5 4.5 C2 6 3 5 3 3.5 C3 5 4.5 2.5 5 0.5 Z" fill="#fff"/></svg>
-          </div>
-          Fire
-        </div>
-        <div class="tool-btn" data-tool="fireball">
-          <div class="swatch" style="background:var(--fireball-orange)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><polygon points="1,1 9,5 1,9" fill="#ffffff"/></svg>
-          </div>
-          Fireball
-        </div>
-        <div class="tool-btn" data-tool="boss">
-          <div class="swatch" style="background:var(--boss-orange)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><rect x="2" y="3" width="1.4" height="1.4" fill="#fff"/><rect x="2" y="6" width="1.4" height="1.4" fill="#fff"/><path d="M7.5 3 Q5.8 5 7.5 7.2" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          Boss
-        </div>
-        <div class="tool-btn" data-tool="water">
-          <div class="swatch" style="background:var(--water-blue)">
-            <svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 6 Q4 4 6 6 T10 6 T14 6" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M2 11 Q4 9 6 11 T10 11 T14 11" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          Water
-        </div>
-        <div class="tool-btn" data-tool="watermover">
-          <div class="swatch" style="background:var(--watermover-blue)">
-            <svg width="12" height="12" viewBox="0 0 10 10"><polygon points="1,1 9,5 1,9" fill="var(--watermover-teal)"/></svg>
-          </div>
-          Water Mover
-        </div>
-        <div class="tool-btn" data-tool="empty">
+        <!-- One button per cell is generated here from cells/manifest.json -->
+        <div class="cell-buttons" id="cellButtons"></div>
+        <div class="tool-btn" data-tool="_eraser"><!-- "_" can't appear in cell ids -->
           <div class="swatch" style="background:#23262f;border:1px dashed #444"></div>
           Eraser
         </div>
@@ -159,16 +52,31 @@
       </div>
 
       <div class="hint">
-        Drag to paint cells. Right-click (or long-press) a placed Mover/Duplicator/Fireball/Water Mover to rotate its facing. Movers push chains of cells but are blocked by Rotators like a wall; at the end of each tick, Rotators spin any cell touching them (up/down/left/right only); Duplicators clone the cell behind them out the front, before anything else each tick; Pollen moves and pushes like a Random Mover, picking a new direction every tick — but if Dirt is touching it (including diagonally), it jumps onto a random Dirt tile instead and takes root as a Plant, which blooms into a Flower 4 ticks later; Plague spreads into empty neighbors every tick; Fire spreads into flammable neighbors (everything but Walls and Water), destroying them, taking their place, then burning out into air; Fireball moves like a Mover but ignites into Fire the instant anything occupies the cell directly in front of it; Trash and Enemy destroy anything that enters them (Enemy explodes too); Boss acts like an Enemy but also turns all 8 cells around it into Enemies every tick; Random Movers push like a Mover but pick a new direction every tick; Water can't be burned; only a Water Mover can push it (and Water Movers can only push Water) — everyone else gets stuck against it. Walls and grid edges block movement. Press Run or Step to try your build — a Reset button will appear to snap it back to what you made.
+        Drag to paint cells. Right-click (or long-press) a cell with an arrow to turn it. Grid edges block movement. Hover a cell button to see what it does; the selected cell is also described under the grid. Press Run or Step to try your build — a Reset button will appear to snap it back to what you made.
       </div>
     </div>
 
     <div id="gridWrap">
-      <canvas id="gameCanvas"></canvas>
+      <div id="loadWarnings" class="load-warnings" role="alert" hidden></div>
+      <div id="bootMessage" class="boot-message">Loading cells…</div>
+      <canvas id="gameCanvas" hidden></canvas>
+      <div id="cellInfo" class="cell-info" aria-live="polite">
+        <span id="cellInfoName" class="cell-info-name"></span>
+        <span id="cellInfoText" class="cell-info-text"></span>
+      </div>
     </div>
   </main>
 </div>
 
-<script src="app.js"></script>
+<script>
+  // app.js is an ES module and loads cells/*.json with fetch(); browsers block both on file:// pages.
+  if (location.protocol === 'file:') {
+    document.getElementById('bootMessage').textContent =
+      'Sell Machine loads its cells from JSON files, which browsers block when the page is opened straight from disk.\n\n' +
+      'Start a local web server in the Coding_Projects folder:\n\n    python3 -m http.server\n\n' +
+      'then open http://localhost:8000/Sell%20Machine/';
+  }
+</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

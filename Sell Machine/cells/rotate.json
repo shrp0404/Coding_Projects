@@ -1,0 +1,40 @@
+{
+  "id": "rotate",
+  "name": "Rotate",
+  "image": {
+    "color": "hsl(33, 82%, 56%)",
+    "palette": {
+      "#": "rgba(255,255,255,0.95)"
+    },
+    "pixels": [
+      "....##..........",
+      "...####.........",
+      "..#####.........",
+      "...####.....#...",
+      "..#####....###..",
+      "..##........##..",
+      ".###........###.",
+      ".##..........##.",
+      ".##..........##.",
+      ".###........###.",
+      "..##........##..",
+      "..###......###..",
+      "...####..####...",
+      "....########....",
+      "......####......",
+      "................"
+    ],
+    "effect": "spin"
+  },
+  "function": {
+    "description": "At the end of each tick, turns every cell touching it (up, down, left, right) 90° clockwise. Blocks movement like a Wall.",
+    "pushable": false,
+    "rotatable": true,
+    "behaviors": [
+      {
+        "type": "rotate",
+        "turn": 1
+      }
+    ]
+  }
+}

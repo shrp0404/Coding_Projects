@@ -1,0 +1,40 @@
+{
+  "id": "boss",
+  "name": "Boss",
+  "image": {
+    "color": "hsl(22, 82%, 48%)",
+    "palette": {
+      "#": "rgba(255,255,255,0.95)"
+    },
+    "pixels": [
+      "................",
+      "................",
+      "................",
+      "................",
+      "....##....##....",
+      "....##....##....",
+      "....##....##....",
+      "................",
+      "................",
+      "......####......",
+      ".....######.....",
+      "....##....##....",
+      "...##......##...",
+      "...#........#...",
+      "................",
+      "................"
+    ]
+  },
+  "function": {
+    "description": "Destroys anything that moves into it and explodes like an Enemy. Also turns all 8 cells around it into Enemies every tick.",
+    "pushable": false,
+    "onEnter": "explode",
+    "behaviors": [
+      {
+        "type": "convert",
+        "into": "enemy",
+        "neighbors": 8
+      }
+    ]
+  }
+}

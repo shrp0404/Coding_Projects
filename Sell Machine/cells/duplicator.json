@@ -1,0 +1,38 @@
+{
+  "id": "duplicator",
+  "name": "Duplicator",
+  "image": {
+    "color": "hsl(125, 45%, 46%)",
+    "palette": {
+      "#": "rgba(255,255,255,0.95)"
+    },
+    "pixels": [
+      "................",
+      "................",
+      "................",
+      ".........#......",
+      "..##.....##.....",
+      "..##.....###....",
+      "..##.....####...",
+      "..############..",
+      "..############..",
+      "..##.....####...",
+      "..##.....###....",
+      "..##.....##.....",
+      ".........#......",
+      "................",
+      "................",
+      "................"
+    ]
+  },
+  "function": {
+    "description": "Before anything else each tick, copies the cell behind it out of its front, pushing whatever is in the way.",
+    "directional": true,
+    "rotatable": true,
+    "behaviors": [
+      {
+        "type": "duplicate"
+      }
+    ]
+  }
+}
