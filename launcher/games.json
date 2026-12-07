@@ -1,0 +1,26 @@
+{
+  "games": [
+    {
+      "folder": "Conway's Multiverse",
+      "name": "Conway's Multiverse",
+      "description": "A cellular automaton where you pick the rules. Type any birth/survival rule (Conway's Game of Life is B3/S23), draw or randomize a starting pattern, and watch cells shift color as they age.",
+      "image": "thumbnail.png",
+      "entry": "index.html"
+    },
+    {
+      "folder": "Particle Life",
+      "name": "Particle Life",
+      "description": "Write color-to-color scripts like \"red moves toward green\", or fill in a force matrix, then watch thousands of particles hunt, flee, cluster and multiply across a looping world.",
+      "image": "thumbnail.png",
+      "entry": "index.html"
+    },
+    {
+      "folder": "Sell Machine",
+      "name": "Sell Machine",
+      "description": "A zero-player sandbox inspired by Cell Machine. Paint movers, pushers, rotators, fire and more onto a grid, press Run, and watch them push, copy, burn and destroy each other one tick at a time.",
+      "image": "thumbnail.png",
+      "entry": "index.html"
+    }
+  ],
+  "problems": []
+}

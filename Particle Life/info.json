@@ -1,1 +1,5 @@
-{}
+{
+  "name": "Particle Life",
+  "description": "Write color-to-color scripts like \"red moves toward green\", or fill in a force matrix, then watch thousands of particles hunt, flee, cluster and multiply across a looping world.",
+  "image": "thumbnail.png"
+}

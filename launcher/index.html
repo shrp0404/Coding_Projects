@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Projects</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Coding Projects</h1>
+      <p id="summary" class="summary"></p>
+    </header>
+    <main>
+      <!-- Messages (skipped games, errors) are written here by launcher.js -->
+      <div id="notice" class="notice" role="status" hidden></div>
+      <!-- One card per game is generated here from games.json -->
+      <ul id="games" class="games"></ul>
+    </main>
+  </div>
+  <script src="launcher.js"></script>
+</body>
+</html>
