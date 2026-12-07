@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { access, readdir, readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -183,15 +186,79 @@ test('loadCatalog throws a CatalogError when games.json cannot be requested at a
 // --- The real files in this repo ---
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const readRepoJson = async (...parts) => JSON.parse(await readFile(path.join(REPO_ROOT, ...parts), 'utf8'));
-const repoHas = (...parts) => access(path.join(REPO_ROOT, ...parts)).then(() => true, () => false);
+
+// Whether `root` has a file at exactly this path, like "Sell Machine/thumbnail.png", letter case included. Macs and
+// Windows PCs usually ignore case, so they'd open "Thumbnail.png" for that name, but GitHub Pages wouldn't.
+async function hasExactly(root, file){
+  let dir = root;
+  for (const name of file.split('/')){
+    const names = await readdir(dir).catch(() => []);
+    if (!names.includes(name)) return false;
+    dir = path.join(dir, name);
+  }
+  return true;
+}
+
+test('hasExactly tells names apart by letter case', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'launcher-test-'));
+  try {
+    await mkdir(path.join(root, 'Shots'));
+    await writeFile(path.join(root, 'Shots', 'Big.png'), '');
+    assert.equal(await hasExactly(root, 'Shots/Big.png'), true);
+    assert.equal(await hasExactly(root, 'Shots/big.png'), false);
+    assert.equal(await hasExactly(root, 'shots/Big.png'), false);
+    assert.equal(await hasExactly(root, 'Shots/Small.png'), false);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+// The files Git will publish: tracked files plus new ones that aren't ignored, or null if this folder isn't a Git
+// checkout. On a Mac or Windows PC, Git doesn't notice a rename that only changes letter case, so the names on disk
+// aren't enough.
+function gitFiles(){
+  // Without a .git of its own, this folder may sit inside some other repo, and Git would answer for that one.
+  if (!existsSync(path.join(REPO_ROOT, '.git'))) return null;
+  try {
+    const out = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+      { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return new Set(out.split('\0').filter(Boolean));
+  } catch (err) {
+    const reason = String(err.stderr || err.message).trim().split('\n')[0];
+    console.warn(`Couldn't list the files Git has, so only the names on disk are checked (${reason})`);
+    return null;
+  }
+}
+const GIT_FILES = gitFiles();
+
+// Fails unless the repo has this file under exactly this name, both on disk and in Git.
+async function assertRepoHas(file){
+  assert.ok(await hasExactly(REPO_ROOT, file), `${file} is missing (names must match exactly, including letter case)`);
+  if (!GIT_FILES || GIT_FILES.has(file)) return;
+  const gitName = [...GIT_FILES].find(name => name.toLowerCase() === file.toLowerCase());
+  assert.fail(gitName
+    ? `Git has ${file} as ${gitName}, and GitHub Pages uses Git's names. `
+      + 'The README\'s "Adding a game" section says how to fix the case.'
+    : `Git doesn't track ${file} (is it ignored?), so GitHub Pages won't publish it.`);
+}
+
+// Reads a JSON file in the repo. Errors name the file, so a typo in one game's info.json is easy to find.
+async function readRepoJson(file){
+  await assertRepoHas(file);
+  const text = await readFile(path.join(REPO_ROOT, file), 'utf8');
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    throw new Error(`${file} is not valid JSON (${err.message})`);
+  }
+}
 
 test('games.json lists game folders that each have an index.html and a valid info.json', async () => {
   for (const folder of validateGamesList(await readRepoJson('games.json'))){
-    assert.ok(await repoHas(folder, 'index.html'), `${folder}/index.html is missing`);
-    const { thumbnail, problems } = validateInfo(await readRepoJson(folder, 'info.json'), folder);
+    await assertRepoHas(`${folder}/index.html`);
+    const { thumbnail, problems } = validateInfo(await readRepoJson(`${folder}/info.json`), folder);
     assert.deepEqual(problems, [], `${folder}/info.json has problems`);
-    if (thumbnail) assert.ok(await repoHas(folder, thumbnail), `${folder}/${thumbnail} is missing`);
+    if (thumbnail) await assertRepoHas(`${folder}/${thumbnail}`);
   }
 });
 
@@ -199,7 +266,10 @@ test('every top-level folder with an index.html is listed in games.json', async 
   const listed = new Set(validateGamesList(await readRepoJson('games.json')));
   for (const entry of await readdir(REPO_ROOT, { withFileTypes: true })){
     if (!entry.isDirectory() || entry.name.startsWith('.')) continue;
-    if (await repoHas(entry.name, 'index.html')){
+    // Any letter case counts here, so a game with a misnamed index.html still has to be listed. The test above
+    // then reports the name.
+    const names = await readdir(path.join(REPO_ROOT, entry.name));
+    if (names.some(name => name.toLowerCase() === 'index.html')){
       assert.ok(listed.has(entry.name), `"${entry.name}" has an index.html but isn't listed in games.json`);
     }
   }

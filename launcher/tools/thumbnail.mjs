@@ -18,7 +18,9 @@ import path from 'node:path';
 const USAGE = 'usage: node launcher/tools/thumbnail.mjs <page-url> <output.png> [--click <button text>]... [--wait <ms>]';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const WIDTH = 1280, HEIGHT = 800, SCALE = 0.5; // the page is laid out at 1280x800 and saved at half size
+const CALL_TIMEOUT_MS = 30000; // how long to wait for Chrome to answer one request
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+const timedOut = (what) => new Error(`${what} timed out after ${CALL_TIMEOUT_MS / 1000} s`);
 
 function parseArgs(argv){
   const [url, out, ...rest] = argv;
@@ -50,27 +52,82 @@ async function waitForDevTools(chrome, profileDir){
   throw new Error(`couldn't start Chrome at ${CHROME}${failure ? ` (${failure.message})` : ''}; set CHROME to its path`);
 }
 
-// A minimal DevTools protocol client: send(method, params) resolves with the result.
+// Stops Chrome and waits until it has exited. A Chrome that doesn't stop when asked (because it's frozen, say) is
+// killed after 2 seconds.
+async function stopChrome(chrome){
+  if (chrome.exitCode !== null || chrome.signalCode !== null) return; // it has already exited, or never started
+  const exited = new Promise(resolve => chrome.once('exit', resolve));
+  chrome.kill();
+  const forceKill = setTimeout(() => chrome.kill('SIGKILL'), 2000);
+  await exited;
+  clearTimeout(forceKill);
+}
+
+// Deletes Chrome's temporary profile folder. A Chrome helper process may still be writing to it for a moment, so a
+// failed delete is tried again a few times. (rm()'s own maxRetries retries at every folder level, so a file that
+// can't be deleted would take minutes to report.)
+async function removeProfile(dir){
+  for (let attempt = 1; ; attempt++){
+    try {
+      await rm(dir, { recursive: true, force: true });
+      return;
+    } catch (err) {
+      if (attempt === 4) throw err;
+      await sleep(attempt * 100);
+    }
+  }
+}
+
+// A minimal DevTools protocol client: send(method, params) resolves with the result. Connecting and each call fail
+// instead of waiting forever if Chrome closes the connection (when it crashes, say) or doesn't answer in time.
 function connect(wsUrl){
   const ws = new WebSocket(wsUrl);
   const pending = new Map();
   let nextId = 0;
+  const closedError = () => new Error('Chrome closed the connection; did it crash?');
+  // Takes a call off the pending list and stops its timer. Returns undefined if the call has already finished.
+  const finish = (id) => {
+    const call = pending.get(id);
+    pending.delete(id);
+    if (call) clearTimeout(call.timer);
+    return call;
+  };
   ws.onmessage = (event) => {
     const msg = JSON.parse(event.data);
-    const call = msg.id && pending.get(msg.id);
+    const call = msg.id && finish(msg.id);
     if (!call) return;
-    pending.delete(msg.id);
     if (msg.error) call.reject(new Error(`${call.method}: ${msg.error.message}`));
     else call.resolve(msg.result);
   };
+  ws.onclose = () => {
+    for (const id of [...pending.keys()]) finish(id).reject(closedError());
+  };
   const send = (method, params = {}) => new Promise((resolve, reject) => {
+    if (ws.readyState !== WebSocket.OPEN){
+      reject(closedError());
+      return;
+    }
     const id = ++nextId;
-    pending.set(id, { method, resolve, reject });
+    const timer = setTimeout(() => {
+      finish(id);
+      reject(timedOut(method));
+    }, CALL_TIMEOUT_MS);
+    pending.set(id, { method, resolve, reject, timer });
     ws.send(JSON.stringify({ id, method, params }));
   });
   return new Promise((resolve, reject) => {
-    ws.onopen = () => resolve({ send, close: () => ws.close() });
-    ws.onerror = () => reject(new Error('couldn\'t connect to Chrome'));
+    const timer = setTimeout(() => {
+      reject(timedOut('connecting to Chrome')); // before close(), which fires onerror with a vaguer message
+      ws.close();
+    }, CALL_TIMEOUT_MS);
+    ws.onopen = () => {
+      clearTimeout(timer);
+      resolve({ send, close: () => ws.close() });
+    };
+    ws.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error('couldn\'t connect to Chrome'));
+    };
   });
 }
 
@@ -98,7 +155,9 @@ async function main(){
   ], { stdio: 'ignore' });
   try {
     const port = await waitForDevTools(chrome, profileDir);
-    const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+    const targets = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(CALL_TIMEOUT_MS) })
+      .then(res => res.json())
+      .catch(err => { throw err.name === 'TimeoutError' ? timedOut('asking Chrome for its pages') : err; });
     const page = targets.find(t => t.type === 'page');
     if (!page) throw new Error('Chrome has no page to drive');
     const cdp = await connect(page.webSocketDebuggerUrl);
@@ -123,9 +182,11 @@ async function main(){
     }
     console.log(`saved ${out}`);
   } finally {
-    chrome.kill();
-    await sleep(300); // give Chrome a moment to let go of its profile folder
-    await rm(profileDir, { recursive: true, force: true });
+    await stopChrome(chrome);
+    // If the folder can't be deleted, say so without hiding the real result: the screenshot, or the error that
+    // stopped it.
+    await removeProfile(profileDir)
+      .catch(err => console.error(`couldn't delete Chrome's temporary profile folder: ${err.message}`));
   }
 }
 

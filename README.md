@@ -34,6 +34,15 @@ Opening `index.html` straight from disk doesn't work. The page reads its game li
 3. Add the folder name to `games.json`, for example `{ "games": ["Sell Machine", "Conway's Multiverse", "Particle Life", "My Game"] }`. The page shows the games in that order.
 4. Run the [tests](#tests). They fail if a game folder isn't listed in `games.json`, if an `info.json` has a problem, or if a screenshot it names is missing.
 
+File and folder names must match exactly, including upper and lower case. Macs and Windows PCs usually treat `Thumbnail.png` and `thumbnail.png` as the same file, but GitHub Pages doesn't. Without the tests, a mismatch would only show up on the published site. Git on a Mac or Windows PC doesn't notice a rename that only changes case either, so renaming a file in Finder or File Explorer isn't enough. Rename it through a temporary name with `git mv` instead, starting from the old name:
+
+```bash
+git mv "Sell Machine/Thumbnail.png" "Sell Machine/temp.png"
+git mv "Sell Machine/temp.png" "Sell Machine/thumbnail.png"
+```
+
+Folders work the same way.
+
 A mistake in an `info.json` never hides a game. Its card still appears, with the folder name in place of a bad `name` and "No description yet." in place of a bad `description`, and the browser console says what's wrong.
 
 ## Screenshots
@@ -57,7 +66,7 @@ cd launcher && node --test
 ```
 
 This needs Node 22.7 or newer; there's nothing to install. Besides the start page's own logic, the tests check the real files:
-- every folder in `games.json` has an `index.html`, a valid `info.json`, and the screenshot it names;
+- every folder in `games.json` has an `index.html`, a valid `info.json`, and the screenshot it names, each under exactly that name (letter case included) both on disk and in Git;
 - every top-level folder with an `index.html` is listed in `games.json`.
 
 Sell Machine has its own tests; see its [README](Sell%20Machine/README.md#tests).
