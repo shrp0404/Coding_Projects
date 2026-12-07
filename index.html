@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding Projects</title>
+<meta name="description" content="Games and simulations that run in the browser.">
+<link rel="stylesheet" href="launcher/launcher.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="site-header">
+  <h1>CODING <span>PROJECTS</span></h1>
+  <p class="subtitle">Games and simulations</p>
+</header>
+<main>
+  <p id="status" class="status" role="status">Loading games…</p>
+  <!-- One card per game is added here, from games.json and each game's info.json -->
+  <div id="games" class="game-grid"></div>
+  <noscript><p class="status error">This page needs JavaScript to list the games.</p></noscript>
+</main>
+<script>
+  // launcher.js is an ES module and reads games.json with fetch(); browsers block both on file:// pages.
+  if (location.protocol === 'file:') {
+    document.getElementById('status').textContent =
+      'This page reads its game list from JSON files, which browsers block when the page is opened straight from disk.\n\n' +
+      'Start a local web server in the Coding_Projects folder:\n\n    python3 -m http.server\n\n' +
+      'then open http://localhost:8000/';
+  }
+</script>
+<script type="module" src="launcher/launcher.js"></script>
+</body>
+</html>

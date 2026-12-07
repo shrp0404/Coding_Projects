@@ -1,1 +1,5 @@
-{}
+{
+  "name": "Particle Life",
+  "description": "A particle sandbox: give colored particles simple behavior rules and watch what emerges.",
+  "thumbnail": "thumbnail.png"
+}

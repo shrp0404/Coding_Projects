@@ -196,4 +196,4 @@ These are carried over unchanged from the original game:
 > At the start, the main index.html file should scan all these files and cache the information to use while simulating.
 > The cached information should be temporary and should be lost when the program is stopped.
 
-The files live in `cells/` instead of next to `index.html`. That keeps them apart from the code, and from the `info.json` a future game launcher page may use. Because browsers can't list a folder's contents, `cells/manifest.json` acts as the list to scan.
+The files live in `cells/` instead of next to `index.html`. That keeps them apart from the code, and from the game's `info.json`, which the repo's start page reads. Because browsers can't list a folder's contents, `cells/manifest.json` acts as the list to scan.
