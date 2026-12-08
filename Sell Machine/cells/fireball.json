@@ -1,0 +1,40 @@
+{
+  "id": "fireball",
+  "name": "Fireball",
+  "image": {
+    "color": "hsl(30, 95%, 56%)",
+    "palette": {
+      "s": "rgba(0,0,0,0.22)",
+      "#": "#ffffff"
+    },
+    "pixels": [
+      "................",
+      "................",
+      "......#.........",
+      "......##........",
+      "......###.......",
+      "......####......",
+      "......#####.....",
+      "......######....",
+      "......######s...",
+      "......#####ss...",
+      "......####ss....",
+      "......###ss.....",
+      "......##ss......",
+      "......#ss.......",
+      ".......s........",
+      "................"
+    ]
+  },
+  "function": {
+    "description": "Moves like a Mover, but ignites into Fire the instant anything is directly in front of it.",
+    "directional": true,
+    "rotatable": true,
+    "behaviors": [
+      {
+        "type": "projectile",
+        "becomes": "fire"
+      }
+    ]
+  }
+}

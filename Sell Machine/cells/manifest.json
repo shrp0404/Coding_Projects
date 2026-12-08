@@ -1,0 +1,23 @@
+{
+  "cells": [
+    "mover",
+    "random-mover",
+    "push",
+    "wall",
+    "rotate",
+    "counter-rotate",
+    "duplicator",
+    "trash",
+    "enemy",
+    "pollen",
+    "plague",
+    "plant",
+    "dirt",
+    "flower",
+    "fire",
+    "fireball",
+    "boss",
+    "water",
+    "water-mover"
+  ]
+}

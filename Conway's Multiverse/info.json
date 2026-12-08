@@ -1,1 +1,5 @@
-{}
+{
+  "name": "Conway's Multiverse",
+  "description": "Conway's Game of Life and other life-like rules in B/S notation, with cells colored by age.",
+  "thumbnail": "thumbnail.png"
+}

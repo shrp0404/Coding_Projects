@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sell Machine</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>SELL <span>MACHINE</span></h1>
+    <div class="sub">a zero-player game sandbox</div>
+  </header>
+  <main>
+    <div id="toolbar">
+      <div class="group">
+        <input type="text" id="cellSearch" placeholder="Search cells..." autocomplete="off">
+      </div>
+      <div class="group" id="placeGroup">
+        <div class="group-label">Place</div>
+        <div class="dir-row" id="dirRow">
+          <div class="dir-btn" data-dir="0">&#8593;</div>
+          <div class="dir-btn active" data-dir="1">&#8594;</div>
+          <div class="dir-btn" data-dir="2">&#8595;</div>
+          <div class="dir-btn" data-dir="3">&#8592;</div>
+        </div>
+        <!-- One button per cell is generated here from cells/manifest.json -->
+        <div class="cell-buttons" id="cellButtons"></div>
+        <div class="tool-btn" data-tool="_eraser"><!-- "_" can't appear in cell ids -->
+          <div class="swatch" style="background:#23262f;border:1px dashed #444"></div>
+          Eraser
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-label">Simulation</div>
+        <div class="btn-row">
+          <button class="action-btn" id="playBtn">&#9658; Run</button>
+          <button class="action-btn" id="stepBtn">Step</button>
+        </div>
+        <button class="action-btn" id="resetBtn" style="display:none;">&#8634; Reset to build</button>
+        <div class="slider-row">
+          <span id="speedLabel">Speed: 6 ticks/s</span>
+          <input type="range" id="speedSlider" min="1" max="20" value="6">
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-label">Grid</div>
+        <button class="action-btn" id="clearBtn">Clear grid</button>
+      </div>
+
+      <div class="hint">
+        Drag to paint cells. Right-click (or long-press) a cell with an arrow to turn it. Grid edges block movement. Hover a cell button to see what it does; the selected cell is also described under the grid. Press Run or Step to try your build — a Reset button will appear to snap it back to what you made.
+      </div>
+    </div>
+
+    <div id="gridWrap">
+      <div id="loadWarnings" class="load-warnings" role="alert" hidden></div>
+      <div id="bootMessage" class="boot-message">Loading cells…</div>
+      <canvas id="gameCanvas" hidden></canvas>
+      <div id="cellInfo" class="cell-info" aria-live="polite">
+        <span id="cellInfoName" class="cell-info-name"></span>
+        <span id="cellInfoText" class="cell-info-text"></span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // app.js is an ES module and loads cells/*.json with fetch(); browsers block both on file:// pages.
+  if (location.protocol === 'file:') {
+    document.getElementById('bootMessage').textContent =
+      'Sell Machine loads its cells from JSON files, which browsers block when the page is opened straight from disk.\n\n' +
+      'Start a local web server in the Coding_Projects folder:\n\n    python3 -m http.server\n\n' +
+      'then open http://localhost:8000/Sell%20Machine/';
+  }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

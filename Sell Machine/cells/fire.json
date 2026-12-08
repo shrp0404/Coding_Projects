@@ -1,0 +1,42 @@
+{
+  "id": "fire",
+  "name": "Fire",
+  "image": {
+    "color": "hsl(14, 92%, 55%)",
+    "palette": {
+      "#": "rgba(255, 230, 150, 0.95)"
+    },
+    "pixels": [
+      "................",
+      "................",
+      ".......##.......",
+      "......####......",
+      "......####......",
+      ".....######.....",
+      ".....######.....",
+      "....########....",
+      "....########....",
+      ".....######.....",
+      "....########....",
+      ".....######.....",
+      ".....######.....",
+      ".....######.....",
+      "................",
+      "................"
+    ],
+    "effect": "flicker"
+  },
+  "function": {
+    "description": "Spreads into every flammable cell touching it, destroying it, then burns out into air. Walls and Water don't burn.",
+    "pushable": false,
+    "flammable": false,
+    "behaviors": [
+      {
+        "type": "spread",
+        "target": "flammable",
+        "neighbors": 4,
+        "burnsOut": true
+      }
+    ]
+  }
+}

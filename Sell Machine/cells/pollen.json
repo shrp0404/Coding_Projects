@@ -1,0 +1,43 @@
+{
+  "id": "pollen",
+  "name": "Pollen",
+  "image": {
+    "color": "hsl(96, 55%, 42%)",
+    "palette": {
+      "#": "rgba(255,255,255,0.92)"
+    },
+    "pixels": [
+      "................",
+      ".......#........",
+      "......###.......",
+      ".....#####......",
+      ".....##.##......",
+      "....###.###.....",
+      "....###.###.....",
+      "....###.###.....",
+      "....###.###.....",
+      "....###.###.....",
+      ".....##.##......",
+      ".....##.##......",
+      "......###.......",
+      ".......#........",
+      "................",
+      "................"
+    ]
+  },
+  "function": {
+    "description": "Moves and pushes like a Random Mover. If Dirt touches it (diagonals too), it jumps onto a random Dirt tile and takes root as a Plant.",
+    "behaviors": [
+      {
+        "type": "seek",
+        "target": "dirt",
+        "becomes": "plant",
+        "neighbors": 8
+      },
+      {
+        "type": "move",
+        "direction": "random"
+      }
+    ]
+  }
+}
